@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transactions - FinTrack</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <i class="ph ph-hexagon"></i>
+            <span>FinTrack</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="ph ph-squares-four"></i> Dashboard</a></li>
+            <li><a href="add-transaction.html"><i class="ph ph-plus-circle"></i> Add Transaction</a></li>
+            <li><a href="transactions.html" class="active"><i class="ph ph-receipt"></i> Transactions</a></li>
+            <li><a href="monthly.html"><i class="ph ph-calendar-blank"></i> Monthly Report</a></li>
+            <li><a href="analytics.html"><i class="ph ph-chart-line-up"></i> Analytics</a></li>
+        </ul>
+        <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid var(--border-color);">
+            <label
+                style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 8px; display: block;">Currency</label>
+            <select id="currency-changer" class="form-select"
+                style="padding: 10px 12px; font-size: 0.95rem; cursor: pointer;">
+                <option value="$">US Dollar ($)</option>
+                <option value="€">Euro (€)</option>
+                <option value="£">British Pound (£)</option>
+                <option value="₹">Indian Rupee (₹)</option>
+                <option value="¥">Japanese Yen (¥)</option>
+            </select>
+        </div>
+    </aside>
+
+    <main class="main-content" id="transactions-view">
+        <header class="top-header">
+            <div>
+                <h1>All Transactions</h1>
+                <p style="color: var(--text-muted); margin-top: 5px;">Manage your income and expenses.</p>
+            </div>
+        </header>
+
+        <div class="card" style="padding: 0; overflow: hidden;">
+            <div class="card-header" style="padding: 24px; margin-bottom: 0;">
+                <h3 class="card-title">History</h3>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table class="full-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Type</th>
+                            <th style="text-align: right;">Amount</th>
+                            <th style="text-align: center;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="full-transactions-list">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
